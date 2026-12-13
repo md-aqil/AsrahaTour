@@ -57,6 +57,7 @@ namespace AsrahaTour.VR
         private float hideAtTime;
         private bool showing;
         private AudioSource chimeSource;
+        private AudioSource narrationSource;
 
         public static TourMemoryCards EnsureInstance()
         {
@@ -81,6 +82,11 @@ namespace AsrahaTour.VR
             chimeSource.playOnAwake = false;
             chimeSource.spatialBlend = 0f;
 
+            narrationSource = gameObject.AddComponent<AudioSource>();
+            narrationSource.playOnAwake = false;
+            narrationSource.spatialBlend = 0f;
+            narrationSource.volume = 1f;
+
             BuildCard();
             cardCanvas.gameObject.SetActive(false);
         }
@@ -102,8 +108,23 @@ namespace AsrahaTour.VR
             Tween.Scale(cardRect, Vector3.one, 0.5f, Ease.OutBack);
 
             TourSfx.PlayMemoryChime(chimeSource);
+            PlayNarration(memory.title);
             hideAtTime = Time.time + cardVisibleSeconds;
             showing = true;
+        }
+
+        /// <summary>
+        /// Plays Assets/AsrahaTour/Resources/Narration/&lt;TitleNoSpaces&gt; if a clip exists.
+        /// Missing clips fall back silently to the on-card text.
+        /// </summary>
+        private void PlayNarration(string waypointTitle)
+        {
+            string key = waypointTitle.Replace(" ", "").Replace("/", "").Replace("-", "");
+            AudioClip clip = Resources.Load<AudioClip>("Narration/" + key);
+            if (clip == null) return;
+            narrationSource.pitch = 1f;
+            narrationSource.Stop();
+            narrationSource.PlayOneShot(clip);
         }
 
         private void Update()

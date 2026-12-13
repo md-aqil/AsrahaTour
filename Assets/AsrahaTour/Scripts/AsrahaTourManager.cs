@@ -123,6 +123,8 @@ namespace AsrahaTour.VR
             TourVillageLife.EnsureInstance();
             TourVillageLife.Instance?.AnnounceMorning();
             TourMemoryCards.EnsureInstance();
+            TourEagleGuide.EnsureInstance();
+            TourRingTrail.EnsureInstance();
             TourGlassPanel.EnsureInstance();
             PositionPlayerInFrontOfBroom();
             jetController?.AnchorResetPoint();
