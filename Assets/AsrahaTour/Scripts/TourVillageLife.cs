@@ -4,7 +4,7 @@ namespace AsrahaTour.VR
 {
     /// <summary>
     /// Wakes the village: a small procedural bird flock that scatters from the player,
-    /// an optional animated fox (glTFast-imported model under Resources), and spatial
+    /// and spatial
     /// creature sounds (rooster, crows, songbirds, far-off dog) synthesized in TourSfx
     /// style so no audio assets are required.
     /// </summary>
@@ -72,7 +72,6 @@ namespace AsrahaTour.VR
 
             BuildFlock();
             BuildVoices();
-            SpawnFox();
 
             nextSongbird = Random.Range(2f, 6f);
             nextCrow = Random.Range(8f, 20f);
@@ -136,31 +135,6 @@ namespace AsrahaTour.VR
                 src.minDistance = 3f;
                 src.maxDistance = 45f;
                 voices[i] = src;
-            }
-        }
-
-        private void SpawnFox()
-        {
-            // Optional glTFast-imported model; if missing, the sky flock still carries the life.
-            GameObject fox = Resources.Load<GameObject>("Fox");
-            if (fox == null) return;
-            GameObject spawned = Instantiate(fox, flockCenter.position + Vector3.down * (orbitHeight - 0.9f), Quaternion.identity);
-            spawned.name = "VillageFox";
-            TryPlayIdle(spawned);
-        }
-
-        private static void TryPlayIdle(GameObject fox)
-        {
-            Animation legacy = fox.GetComponentInChildren<Animation>();
-            if (legacy != null && legacy.clip != null)
-            {
-                legacy.Play();
-                return;
-            }
-            Animator animator = fox.GetComponentInChildren<Animator>();
-            if (animator != null && animator.runtimeAnimatorController != null)
-            {
-                animator.Play("Survey");
             }
         }
 

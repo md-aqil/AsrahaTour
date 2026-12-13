@@ -6,6 +6,7 @@ using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
 
 namespace AsrahaTour.VR
 {
@@ -24,7 +25,7 @@ namespace AsrahaTour.VR
         private readonly Dictionary<XRRayInteractor, bool> prevTriggerDown = new Dictionary<XRRayInteractor, bool>();
 
         private XROrigin xrOrigin;
-        private ContinuousMoveProviderBase moveProvider;
+        private ContinuousMoveProvider moveProvider;
         private UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.TeleportationProvider teleportProvider;
         private GameObject rightTeleportController;
 
@@ -39,7 +40,7 @@ namespace AsrahaTour.VR
             xrOrigin = FindAnyObjectByType<XROrigin>();
             if (xrOrigin != null)
             {
-                moveProvider = xrOrigin.GetComponent<ContinuousMoveProviderBase>();
+                moveProvider = xrOrigin.GetComponent<ContinuousMoveProvider>();
                 teleportProvider = xrOrigin.GetComponent<UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation.TeleportationProvider>();
             }
 

@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Gravity;
 
 namespace AsrahaTour.VR
 {
@@ -64,7 +66,8 @@ namespace AsrahaTour.VR
         private Rigidbody rb;
         private XROrigin xrOrigin;
         private CharacterController characterController;
-        private ContinuousMoveProviderBase moveProvider;
+        private ContinuousMoveProvider moveProvider;
+        private UnityEngine.XR.Interaction.Toolkit.Locomotion.Gravity.GravityProvider gravityProvider;
         private TourAnimeVfx animeVfx;
         private TourVillageFit villageFit;
 
@@ -143,15 +146,14 @@ namespace AsrahaTour.VR
             if (xrOrigin != null)
             {
                 characterController = xrOrigin.GetComponent<CharacterController>();
-                moveProvider = xrOrigin.GetComponent<ContinuousMoveProviderBase>();
+                moveProvider = xrOrigin.GetComponent<ContinuousMoveProvider>();
+                gravityProvider = xrOrigin.GetComponent<UnityEngine.XR.Interaction.Toolkit.Locomotion.Gravity.GravityProvider>();
                 if (moveProvider != null)
                 {
                     moveProvider.enabled = true;
-                    moveProvider.useGravity = true;
                     moveProvider.enableFly = false;
                     moveProvider.moveSpeed = walkMoveSpeed;
-                    moveProvider.gravityApplicationMode = ContinuousMoveProviderBase.GravityApplicationMode.Immediately;
-                    originalUseGravity = true;
+                    originalUseGravity = gravityProvider == null || gravityProvider.useGravity;
                 }
                 initialOriginPos = xrOrigin.transform.position;
             }
@@ -409,8 +411,11 @@ namespace AsrahaTour.VR
 
             if (moveProvider != null)
             {
-                originalUseGravity = moveProvider.useGravity;
-                moveProvider.useGravity = false;
+                if (gravityProvider != null)
+                {
+                    originalUseGravity = gravityProvider.useGravity;
+                    gravityProvider.useGravity = false;
+                }
             }
 
             if (magicHumPlayer == null || !magicHumPlayer.IsActive)
@@ -435,7 +440,7 @@ namespace AsrahaTour.VR
             hoveredHolsterSlot = HolsterSlot.None;
             if (holsterIndicator != null) holsterIndicator.SetActive(false);
 
-            if (moveProvider != null) moveProvider.useGravity = originalUseGravity;
+            if (gravityProvider != null) gravityProvider.useGravity = originalUseGravity;
 
             if (floatWhenReleased)
             {
