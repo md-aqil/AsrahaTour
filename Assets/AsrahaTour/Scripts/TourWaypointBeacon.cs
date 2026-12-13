@@ -128,6 +128,7 @@ namespace AsrahaTour.VR
                     Tween.PunchScale(visualRoot, Vector3.one * 0.35f, 0.38f, 2);
                 }
                 AsrahaTourManager.Instance?.NotifyWaypointVisited();
+                TourMemoryCards.Instance?.ShowFor(this);
             }
         }
 

@@ -23,9 +23,26 @@ namespace AsrahaTour.VR
         private static AudioClip tourStartClip;
         private static AudioClip uiTickClip;
         private static AudioClip footstepClip;
+        private static AudioClip roosterCrowClip;
+        private static AudioClip crowCawClip;
+        private static AudioClip dogBarkClip;
+        private static AudioClip songbirdChirpClip;
+        private static AudioClip memoryChimeClip;
 
         public static AudioClip JetWindLoop => jetWindLoopClip ??= CreatePinkWindLoop();
         public static AudioClip JetMagicHumLoop => jetMagicHumLoopClip ??= CreateMagicHumLoop();
+        public static AudioClip RoosterCrow => roosterCrowClip ??= CreateRoosterCrow();
+        public static AudioClip CrowCaw => crowCawClip ??= CreateCrowCaw();
+        public static AudioClip DogBark => dogBarkClip ??= CreateDogBark();
+        public static AudioClip SongbirdChirp => songbirdChirpClip ??= CreateSongbirdChirp();
+
+        public static void PlayMemoryChime(AudioSource fallbackSource)
+        {
+            if (fallbackSource == null) return;
+            memoryChimeClip ??= CreateChordArpeggio("Sfx_TourMemoryChime", new[] { 783.99f, 880f, 1174.66f }, 0.09f, 1.5f, 3.1f, 0.5f);
+            fallbackSource.pitch = 1f;
+            fallbackSource.PlayOneShot(memoryChimeClip, 0.6f);
+        }
 
         private static bool CanUseBroAudio(SoundID id) => SoundManager.HasInstance && id.IsValid();
 
@@ -387,6 +404,107 @@ namespace AsrahaTour.VR
                 data[i] = Mathf.Clamp(sample, -1f, 1f);
             }
             return BuildClip(name, data);
+        }
+
+        private static AudioClip CreateRoosterCrow()
+        {
+            // Three throaty syllables — a stylized cock-a-doodle-doo.
+            float duration = 1.05f;
+            int len = Mathf.RoundToInt(SampleRate * duration);
+            float[] data = new float[len];
+            float[] starts = { 0.00f, 0.26f, 0.78f };
+            float[] durs = { 0.22f, 0.48f, 0.27f };
+            float[] fromHz = { 640f, 900f, 520f };
+            float[] toHz = { 900f, 560f, 700f };
+            float phase = 0f;
+            for (int i = 0; i < len; i++)
+            {
+                float t = i / (float)SampleRate;
+                float freq = 0f;
+                float env = 0f;
+                for (int s = 0; s < 3; s++)
+                {
+                    float lt = t - starts[s];
+                    if (lt < 0f || lt > durs[s]) continue;
+                    float norm = lt / durs[s];
+                    freq = Mathf.Lerp(fromHz[s], toHz[s], norm);
+                    env = Mathf.Sin(Mathf.PI * norm);
+                    break;
+                }
+                phase += 2f * Mathf.PI * freq / SampleRate;
+                float saw = 2f * (phase - Mathf.Floor(phase + 0.5f));
+                float throaty = saw * 0.5f + Mathf.Sin(phase) * 0.5f + Mathf.Sin(phase * 2f) * 0.25f;
+                data[i] = Mathf.Clamp(throaty * env * 0.55f, -1f, 1f);
+            }
+            return BuildClip("Sfx_VillageRooster", data);
+        }
+
+        private static AudioClip CreateCrowCaw()
+        {
+            float duration = 0.18f;
+            int len = Mathf.RoundToInt(SampleRate * duration);
+            float[] data = new float[len];
+            float smooth = 0f;
+            uint seed = 0x0C0FEEDu;
+            float phase = 0f;
+            for (int i = 0; i < len; i++)
+            {
+                float t = i / (float)SampleRate;
+                float norm = t / duration;
+                seed = seed * 1664525u + 1013904223u;
+                float white = ((seed >> 16) / 32768f) - 1f;
+                smooth = Mathf.Lerp(smooth, white, 0.3f);
+                float freq = Mathf.Lerp(620f, 430f, norm);
+                phase += 2f * Mathf.PI * freq / SampleRate;
+                float saw = 2f * (phase - Mathf.Floor(phase + 0.5f));
+                float caw = saw * 0.55f + (white - smooth) * 0.3f;
+                float env = Mathf.Sin(Mathf.PI * norm) * Mathf.Exp(-t * 5f);
+                data[i] = Mathf.Clamp(caw * env * 0.8f, -1f, 1f);
+            }
+            return BuildClip("Sfx_VillageCrow", data);
+        }
+
+        private static AudioClip CreateDogBark()
+        {
+            float duration = 0.11f;
+            int len = Mathf.RoundToInt(SampleRate * duration);
+            float[] data = new float[len];
+            float smooth = 0f;
+            uint seed = 0xB0B4B0Bu;
+            float phase = 0f;
+            for (int i = 0; i < len; i++)
+            {
+                float t = i / (float)SampleRate;
+                float norm = t / duration;
+                seed = seed * 1664525u + 1013904223u;
+                float white = ((seed >> 16) / 32768f) - 1f;
+                smooth = Mathf.Lerp(smooth, white, 0.25f);
+                float freq = Mathf.Lerp(165f, 118f, norm);
+                phase += 2f * Mathf.PI * freq / SampleRate;
+                float square = Mathf.Sign(Mathf.Sin(phase)) * 0.4f;
+                float bark = square + (white - smooth) * 0.45f;
+                float env = Mathf.Clamp01(t / 0.004f) * Mathf.Exp(-t * 26f);
+                data[i] = Mathf.Clamp(bark * env * 0.85f, -1f, 1f);
+            }
+            return BuildClip("Sfx_VillageDog", data);
+        }
+
+        private static AudioClip CreateSongbirdChirp()
+        {
+            float duration = 0.16f;
+            int len = Mathf.RoundToInt(SampleRate * duration);
+            float[] data = new float[len];
+            float phase = 0f;
+            for (int i = 0; i < len; i++)
+            {
+                float t = i / (float)SampleRate;
+                float norm = t / duration;
+                float freq = Mathf.Lerp(2800f, 3800f, norm) + Mathf.Sin(2f * Mathf.PI * 22f * t) * 450f;
+                phase += 2f * Mathf.PI * freq / SampleRate;
+                float env = Mathf.Pow(Mathf.Sin(Mathf.PI * norm), 0.7f);
+                data[i] = Mathf.Clamp(Mathf.Sin(phase) * env * 0.5f, -1f, 1f);
+            }
+            return BuildClip("Sfx_VillageSongbird", data);
         }
 
         private static void CrossfadeLoopEnds(float[] data, int maxFade = 1200)

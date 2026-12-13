@@ -119,6 +119,10 @@ namespace AsrahaTour.VR
             waypoints = FindObjectsByType<TourWaypointBeacon>(FindObjectsSortMode.None);
             RefreshWaypointCount();
             TourSfx.StartAmbientBreeze();
+            TourAtmosphere.EnsureInstance();
+            TourVillageLife.EnsureInstance();
+            TourVillageLife.Instance?.AnnounceMorning();
+            TourMemoryCards.EnsureInstance();
             TourGlassPanel.EnsureInstance();
             PositionPlayerInFrontOfBroom();
             jetController?.AnchorResetPoint();
