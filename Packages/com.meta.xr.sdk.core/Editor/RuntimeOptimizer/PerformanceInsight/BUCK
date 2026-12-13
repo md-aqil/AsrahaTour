@@ -1,0 +1,32 @@
+# (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+
+# Please contact [Matt Pare](https://www.internalfb.com/profile/view/1190816847)
+# with questions or support for this module.
+
+load("@fbsource//tools/build_defs:fb_python_library.bzl", "fb_python_library")
+load("@fbsource//tools/build_defs:rust_binary.bzl", "rust_binary")
+
+oncall("oculus_devtech_tools")
+
+rust_binary(
+    name = "MetricAPI",
+    srcs = ["MetricAPI.rs"],
+    compatible_with = [
+        "ovr_config//os:linux",
+        "ovr_config//os:macos",
+        "ovr_config//os:windows",
+    ],
+    crate_root = "MetricAPI.rs",
+    deps = [
+        "fbsource//arvr/projects/PerfAgent/perfagent_metric_api:perfagent_metric_api",
+        "fbsource//third-party/rust:anyhow",
+        "fbsource//third-party/rust:serde_json",
+        "fbsource//third-party/rust:tokio",
+    ],
+)
+
+fb_python_library(
+    name = "PythonUtil",
+    srcs = ["PythonUtil.py"],
+    labels = ["autodeps2_generated"],
+)
