@@ -29,8 +29,8 @@ namespace AsrahaTour.VR
 
         [Header("Flight Tuning (Auto-Scaled by Village Area if Enabled)")]
         [SerializeField] private bool autoScaleToVillageArea = true;
-        [SerializeField] private float cruiseMaxSpeed = 5.6f;
-        [SerializeField] private float maxSpeed = 10.6f;
+        [SerializeField] private float cruiseMaxSpeed = 2.8f;
+        [SerializeField] private float maxSpeed = 5.3f;
         [SerializeField] private float accelSmoothTime = 0.24f;
         [SerializeField] private float coastSmoothTime = 0.52f;
         [SerializeField] private float carveTurnRate = 4.2f;

@@ -64,7 +64,7 @@ namespace AsrahaTour.VR
             get
             {
                 float span = Mathf.Max(AreaSizeXZ.x, AreaSizeXZ.y);
-                return Mathf.Clamp(span * 0.18f, 5.2f, 10f);
+                return Mathf.Clamp(span * 0.09f, 2.6f, 5f);
             }
         }
 
@@ -73,7 +73,7 @@ namespace AsrahaTour.VR
             get
             {
                 float span = Mathf.Max(AreaSizeXZ.x, AreaSizeXZ.y);
-                return Mathf.Clamp(span * 0.34f, 10f, 17f);
+                return Mathf.Clamp(span * 0.17f, 5f, 8.5f);
             }
         }
 
