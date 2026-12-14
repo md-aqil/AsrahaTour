@@ -127,6 +127,7 @@ namespace AsrahaTour.VR
             TourRingTrail.EnsureInstance();
             TourGlassPanel.EnsureInstance();
             TourDiagnostics.EnsureInstance();
+            TourAvatar.EnsureInstance();
             PositionPlayerInFrontOfBroom();
             jetController?.AnchorResetPoint();
             EnterWelcomeState();
