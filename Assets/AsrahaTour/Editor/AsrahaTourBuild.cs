@@ -39,6 +39,10 @@ namespace AsrahaTour.Editor
         [MenuItem("AsrahaTour/Build Android APK")]
         public static void BuildAndroidApk()
         {
+            // Quest + Oculus loader requires the GameActivity entry point; Activity breaks launchability.
+            PlayerSettings.Android.applicationEntry = AndroidApplicationEntry.GameActivity;
+            // Development build: full logcat logs for on-device diagnosis. Flip off for store upload.
+            EditorUserBuildSettings.development = true;
             string[] scenes = EditorBuildSettings.scenes
                 .Where(s => s.enabled && !string.IsNullOrEmpty(s.path))
                 .Select(s => s.path)

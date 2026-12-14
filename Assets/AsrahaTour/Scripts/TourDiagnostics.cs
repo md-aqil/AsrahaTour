@@ -43,6 +43,17 @@ namespace AsrahaTour.VR
                 var mgr = AsrahaTourManager.Instance;
                 s += " tourActive=" + (mgr != null ? mgr.IsTourActive.ToString() : "noMgr");
 
+                s += " | input:";
+                try
+                {
+                    var devices = UnityEngine.InputSystem.InputSystem.devices;
+                    s += "devices=" + devices.Count;
+                    int xr = 0;
+                    foreach (var d in devices) if (d.name.ToLower().Contains("xr")) xr++;
+                    s += "(xr=" + xr + ")";
+                }
+                catch (System.Exception e) { s += "devicesErr=" + e.Message; }
+
                 s += " | loco:";
                 var comp = FindLoco(origin);
                 s += " " + comp;

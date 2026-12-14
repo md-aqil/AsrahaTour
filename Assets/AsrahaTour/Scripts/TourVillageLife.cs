@@ -103,7 +103,7 @@ namespace AsrahaTour.VR
                 Destroy(bird.GetComponent<Collider>());
                 bird.name = "Bird" + i;
                 bird.transform.SetParent(flockCenter, false);
-                bird.transform.localScale = new Vector3(0.5f, 0.1f, 0.2f);
+                bird.transform.localScale = new Vector3(0.24f, 0.06f, 0.1f); // crow-sized; big dark cubes read as a floating box from below
                 Renderer r = bird.GetComponent<Renderer>();
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 r.receiveShadows = false;
@@ -114,8 +114,8 @@ namespace AsrahaTour.VR
                     body = bird.transform,
                     phase = (i / (float)birdCount) * Mathf.PI * 2f,
                     flapPhase = Random.Range(0f, Mathf.PI * 2f),
-                    radiusMul = Random.Range(0.75f, 1.25f),
-                    heightMul = Random.Range(0.8f, 1.3f),
+                    radiusMul = Random.Range(0.55f, 1.45f),
+                    heightMul = Random.Range(0.6f, 1.5f),
                     flapSpeed = Random.Range(9f, 13f)
                 };
             }
@@ -173,7 +173,7 @@ namespace AsrahaTour.VR
                     Mathf.Sin(ang) * radius);
                 Vector3 heading = new Vector3(-Mathf.Sin(ang), 0f, Mathf.Cos(ang));
                 b.body.rotation = Quaternion.LookRotation(heading, Vector3.up);
-                b.body.localScale = new Vector3(0.5f, Mathf.Lerp(0.06f, 0.34f, (Mathf.Sin(b.flapPhase) + 1f) * 0.5f), 0.2f);
+                b.body.localScale = new Vector3(0.24f, Mathf.Lerp(0.03f, 0.16f, (Mathf.Sin(b.flapPhase) + 1f) * 0.5f), 0.1f);
             }
         }
 
